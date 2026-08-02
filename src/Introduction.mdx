@@ -1,0 +1,61 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as CatalogStories from "./pokemon/prod-catalog.stories";
+
+<Meta title="Introduction" />
+
+# Pokémon Catalog
+
+A Lit web component that shows a filterable, paginated grid of Pokémon,
+sourced live from [PokeAPI](https://pokeapi.co/). Built for a client who
+described their product as "small monsters fit for pocket size" — that's
+Pokémon, in practice, and the name used throughout this project.
+
+```html
+<prod-catalog headline="These are our Pokémon"></prod-catalog>
+```
+
+<Canvas of={CatalogStories.Default} />
+
+## How it's put together
+
+`prod-catalog` is the only piece that touches the network or holds state —
+fetching, search/filter/page state, and URL sync all live there. Everything
+else is a small, independently-documented, independently-tested child that
+only ever receives props and renders. Start with **Components/prod-catalog**
+in the sidebar for the whole thing working together, or open any child on
+its own to see just its states in isolation.
+
+| Component           | Owns                                                                                         |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `prod-catalog`      | fetch, filter/search/page state, URL sync                                                    |
+| `prod-filter-panel` | search + type filters — a sidebar on desktop, a toolbar + slide-in drawer on tablet/mobile   |
+| `prod-grid`         | renders Pokémon as cards, or a loading skeleton; picks its own column count                  |
+| `prod-card`         | one Pokémon: sprite (with a fallback state), name, type chips, link                          |
+| `prod-pagination`   | numbered pagination, collapsing long ranges with an ellipsis, First/Last to jump to the ends |
+| `prod-type-chip`    | one type badge — color plus a text label, never color alone                                  |
+
+## Worth knowing before you dig in
+
+- **The data layer avoids the obvious N+1.** PokeAPI's list endpoint has no
+  type info, so getting it naively means fetching every Pokémon's own
+  detail page. Instead: one request for the base list, eighteen requests
+  (once, cached) — one per official type — cross-referenced to build a
+  type index. Zero per-Pokémon detail requests. See `pokeapi.ts`.
+- **Responsive layout runs on CSS container queries, not media queries** —
+  each component reacts to the space it's actually given, correct
+  regardless of where it's embedded. `prod-catalog` and `prod-filter-panel`
+  both have inline comments documenting two real container-query bugs
+  found and fixed along the way, if you want the specifics.
+- **Theming is CSS custom properties + `::part()`.** Every color and font
+  is a `--mon-*` token with a sensible built-in default
+  (`var(--mon-x, default)`), so each component works standalone and a host
+  page can restyle without piercing shadow DOM.
+- **The filter drawer behaves like a real dialog** on tablet/mobile:
+  `role="dialog"`/`aria-modal` only while open, focus moves in on open and
+  returns to the trigger on close, Tab is trapped inside while it's open,
+  Escape closes it.
+
+---
+
+Full writeup — architecture, testing approach, and scope cuts — in the
+project's `README.md`.
