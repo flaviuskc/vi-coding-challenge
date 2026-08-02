@@ -4,7 +4,7 @@ import "./prod-catalog";
 
 interface CatalogArgs {
   headline: string;
-  limit: number;
+  limit: number | undefined;
   pageSize: number;
   apiBase: string;
   detailPath: string;
@@ -15,7 +15,10 @@ const meta: Meta<CatalogArgs> = {
   component: "prod-catalog",
   args: {
     headline: "These are our products",
-    limit: 151,
+    // Left unset: matches the real default (loads the entire dataset,
+    // not an arbitrary subset). The Controls panel still lets you type a
+    // number in to try a smaller/faster demo.
+    limit: undefined,
     pageSize: 12,
     apiBase: "https://pokeapi.co/api/v2",
     detailPath: "/pokemon/{id}",
@@ -23,8 +26,8 @@ const meta: Meta<CatalogArgs> = {
   argTypes: {
     headline: { control: "text" },
     limit: {
-      control: { type: "number", min: 1, max: 1302, step: 1 },
-      description: "How many Pokémon to load, from #1",
+      control: { type: "number", min: 1, step: 1 },
+      description: "How many Pokémon to load, from #1 — leave blank to load everything",
     },
     pageSize: { control: { type: "number", min: 1 }, name: "page-size" },
     apiBase: { control: "text", name: "api-base" },
@@ -46,7 +49,7 @@ const meta: Meta<CatalogArgs> = {
   render: (args) => html`
     <prod-catalog
       headline=${args.headline}
-      limit=${args.limit}
+      .limit=${args.limit}
       page-size=${args.pageSize}
       api-base=${args.apiBase}
       detail-path=${args.detailPath}
@@ -62,6 +65,11 @@ export const Default: Story = {};
 export const NoHeadline: Story = {
   name: "No headline",
   args: { headline: "" },
+};
+
+export const LimitedDataset: Story = {
+  name: "Limited dataset (Gen 1 only)",
+  args: { limit: 151 },
 };
 
 export const Prefiltered: Story = {

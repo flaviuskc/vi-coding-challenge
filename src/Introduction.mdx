@@ -38,9 +38,12 @@ its own to see just its states in isolation.
 
 - **The data layer avoids the obvious N+1.** PokeAPI's list endpoint has no
   type info, so getting it naively means fetching every Pokémon's own
-  detail page. Instead: one request for the base list, eighteen requests
-  (once, cached) — one per official type — cross-referenced to build a
-  type index. Zero per-Pokémon detail requests. See `pokeapi.ts`.
+  detail page. Instead: one request for the full base list (a generously
+  large `limit`, not a count lookup first — PokeAPI doesn't cap it
+  server-side) and eighteen requests (once, cached) — one per official
+  type — cross-referenced to build a type index. Zero per-Pokémon detail
+  requests, and the whole national Pokédex loads by default, not a
+  subset. See `pokeapi.ts`.
 - **Responsive layout runs on CSS container queries, not media queries** —
   each component reacts to the space it's actually given, correct
   regardless of where it's embedded. `prod-catalog` and `prod-filter-panel`

@@ -1,9 +1,14 @@
-import { POKEMON_TYPES, capitalize, type PokemonSummary, type PokemonType } from './types';
+import {
+  POKEMON_TYPES,
+  capitalize,
+  type PokemonSummary,
+  type PokemonType,
+} from "./types";
 
-export const DEFAULT_API_BASE = 'https://pokeapi.co/api/v2';
+export const DEFAULT_API_BASE = "https://pokeapi.co/api/v2";
 
 const SPRITE_BASE =
-  'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork';
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
 interface NamedApiResource {
   name: string;
@@ -50,7 +55,10 @@ export function officialArtworkUrl(id: number): string {
  * pokemon list and builds { id -> types[] }. Kept separate from fetchPokedex
  * so the indexing logic is unit-testable without mocking the network.
  */
-export function buildPokedex(baseList: NamedApiResource[], typeResults: TypeResult[]): Pokedex {
+export function buildPokedex(
+  baseList: NamedApiResource[],
+  typeResults: TypeResult[],
+): Pokedex {
   const baseIds = new Set(baseList.map((r) => idFromUrl(r.url)));
   const typesById = new Map<number, Set<PokemonType>>();
 
@@ -84,8 +92,9 @@ export function buildPokedex(baseList: NamedApiResource[], typeResults: TypeResu
   return { pokemon, typeCounts };
 }
 
+const ALL_POKEMON_LIMIT = 100_000;
+
 export interface FetchPokedexOptions {
-  /** How many Pokémon to load, from national dex #1. Defaults to Gen 1 (151). */
   limit?: number;
   apiBase?: string;
   fetchImpl?: typeof fetch;
@@ -98,7 +107,7 @@ export interface FetchPokedexOptions {
  * referencing the /type/{name} endpoints.
  */
 export async function fetchPokedex({
-  limit = 151,
+  limit = ALL_POKEMON_LIMIT,
   apiBase = DEFAULT_API_BASE,
   fetchImpl = fetch,
 }: FetchPokedexOptions = {}): Promise<Pokedex> {

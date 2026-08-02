@@ -1,8 +1,8 @@
-import { LitElement, css, html } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
-import { repeat } from 'lit/directives/repeat.js';
-import './prod-card';
-import type { PokemonType } from './types';
+import { LitElement, css, html } from "lit";
+import { customElement, property } from "lit/decorators.js";
+import { repeat } from "lit/directives/repeat.js";
+import "./prod-card";
+import type { PokemonType } from "./types";
 
 export interface GridItem {
   id: number;
@@ -20,7 +20,7 @@ export interface GridItem {
  *
  * @csspart grid - the `<ul>`
  */
-@customElement('prod-grid')
+@customElement("prod-grid")
 export class ProdGrid extends LitElement {
   @property({ type: Array }) monsters: GridItem[] = [];
   @property({ type: Boolean, reflect: true }) loading = false;
@@ -64,6 +64,7 @@ export class ProdGrid extends LitElement {
 
     li {
       display: flex;
+      min-width: 0;
     }
 
     .skeleton {
@@ -133,7 +134,11 @@ export class ProdGrid extends LitElement {
     if (this.loading) {
       const count = this.columns * 3;
       return html`
-        <ul part="grid" style="--mon-columns:${this.columns}" aria-hidden="true">
+        <ul
+          part="grid"
+          style="--mon-columns:${this.columns}"
+          aria-hidden="true"
+        >
           ${repeat(
             Array.from({ length: count }),
             (_, i) => i,
@@ -176,6 +181,6 @@ export class ProdGrid extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'prod-grid': ProdGrid;
+    "prod-grid": ProdGrid;
   }
 }

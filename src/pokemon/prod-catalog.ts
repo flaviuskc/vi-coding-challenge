@@ -37,7 +37,9 @@ import type { GridItem } from "./prod-grid";
 @customElement("prod-catalog")
 export class ProdCatalog extends LitElement implements UrlStateHost {
   @property() headline = "";
-  @property({ type: Number }) limit = 151;
+  /** How many Pokémon to load, from #1. Omitted by default — loads the
+   * entire dataset rather than an arbitrary subset. */
+  @property({ type: Number }) limit?: number;
   @property({ type: Number, attribute: "page-size" }) pageSize = 12;
   @property({ attribute: "api-base" }) apiBase = DEFAULT_API_BASE;
   /** Template for card links — `{id}` / `{name}` are substituted per Pokémon. */

@@ -32,6 +32,20 @@ export class ProdCard extends LitElement {
   static styles = css`
     :host {
       display: flex;
+      /* Explicit, not relied on via flex stretch alone: this host sits
+         inside prod-grid's <li>, which CSS Grid stretches to the tallest
+         card in its row whenever a neighbor's type chips wrap to a
+         second line. Percentage height, resolved against <li>'s
+         grid-stretched (definite) height, is what actually keeps this
+         card's own border filling that cell instead of floating short
+         inside it. */
+      height: 100%;
+      /* Flex items default to min-width: auto, which refuses to shrink
+         below content's natural width — exactly what .title's ellipsis
+         below needs to not happen. Overriding it lets this host (and
+         .card, same reasoning) shrink to <li>'s actual track width
+         instead of stretching the whole grid wider to fit a long name. */
+      min-width: 0;
       ${TOKENS_CSS};
     }
 
@@ -39,6 +53,8 @@ export class ProdCard extends LitElement {
       display: flex;
       flex-direction: column;
       width: 100%;
+      height: 100%;
+      min-width: 0;
       border: 1px solid var(--mon-border);
       border-radius: var(--mon-radius);
       background: #fff;
@@ -87,6 +103,8 @@ export class ProdCard extends LitElement {
       gap: 8px;
       width: 100%;
       height: 100%;
+      min-height: 214px;
+      min-width: 214px;
       color: oklch(0.55 0.012 70);
     }
 
@@ -112,6 +130,8 @@ export class ProdCard extends LitElement {
     }
 
     .title {
+      display: block;
+      min-width: 0;
       font-size: 15.5px;
       font-weight: 600;
       letter-spacing: -0.005em;
@@ -147,7 +167,7 @@ export class ProdCard extends LitElement {
             : html`
                 <div class="no-sprite">
                   <span class="ring" aria-hidden="true"></span>
-                  <span>no sprite</span>
+                  <span>No image available</span>
                 </div>
               `}
         </div>
