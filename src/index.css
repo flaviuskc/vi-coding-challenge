@@ -1,21 +1,19 @@
-:root {
-  color-scheme: light dark;
-  background-color: #ffffff;
-}
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    background-color: #16171d;
-  }
+:root {
+  /* Light only, deliberately: the catalog's own colors (cards, text,
+     borders) have no dark variant, so half-supporting dark mode just at
+     the page shell mismatches it and darkens native form controls
+     (checkboxes) against an otherwise light-only design. */
+  color-scheme: light;
+  background-color: oklch(0.955 0.006 95);
 }
 
 body {
   margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   min-width: 320px;
   min-height: 100svh;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
